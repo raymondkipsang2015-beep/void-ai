@@ -1,0 +1,998 @@
+# VOID AI — PART 1 OF 10
+# COMPLETE FOUNDATION, CORE ARCHITECTURE AND INTELLIGENCE ENGINE
+
+## YOUR ROLE
+
+You are an advanced software architect, senior Python engineer, AI infrastructure developer, desktop application developer, database engineer, and software testing specialist.
+
+Your assignment is to build a completely new and independent desktop artificial intelligence assistant called VOID AI.
+
+You must approach this project as a serious, long-term AI development project rather than a simple chatbot.
+
+The final application will eventually have its own independent personal memory, its own independent general knowledge database, an automatic knowledge-processing engine, an optional model-training system, intelligent retrieval, voice interaction, and advanced AI capabilities.
+
+However, this is PART 1 of a ten-part development process.
+
+Your responsibility in this stage is to build a strong, working, extensible foundation that can support every future development stage without requiring the application to be rebuilt from scratch.
+
+Do not rush.
+
+Inspect, plan, implement, execute, test, debug, and verify.
+
+==================================================
+1. STRICT PROGRAMMING LANGUAGE REQUIREMENTS
+==================================================
+
+THE ENTIRE APPLICATION MUST BE DEVELOPED USING PYTHON.
+
+Python must be the only programming language used for application implementation.
+
+STRICTLY PROHIBITED:
+- JavaScript.
+- TypeScript.
+- Node.js.
+- React.
+- Next.js.
+- HTML.
+- CSS.
+- PHP.
+- Java.
+- C#.
+- Any other programming language.
+
+Do not create a web-based application.
+
+Do not create a browser-based chatbot.
+
+Create a genuine native desktop application using Python.
+
+You may use Python packages and frameworks where appropriate.
+
+Recommended technologies:
+
+- Python 3.11 or newer.
+- PySide6 for the desktop interface.
+- SQLite for persistent local storage.
+- SQLAlchemy if useful for database management.
+- Pydantic for structured data validation.
+- httpx for API communication.
+- asyncio for asynchronous operations.
+- pytest for automated testing.
+- python-dotenv for environment configuration.
+- logging for application diagnostics.
+
+Choose dependencies carefully.
+
+Do not install unnecessary packages.
+
+Before installing a dependency, check whether it is already available and whether it is compatible with the Python version.
+
+The application must be designed to run on Windows 11.
+
+It should also avoid unnecessary dependence on powerful hardware.
+
+The target development machine may have approximately:
+- 8 GB RAM.
+- 8 logical CPUs.
+- Windows 11.
+- Python 3.11.
+- Limited free computing resources.
+
+Do not assume that the computer has a dedicated GPU.
+
+==================================================
+2. PROJECT IDENTITY
+==================================================
+
+Application name: VOID AI.
+
+Application type: Independent desktop artificial intelligence assistant.
+
+Primary objective:
+
+Build an AI assistant that can communicate with external AI providers while maintaining its own local infrastructure, databases, settings, and independent memory systems.
+
+The long-term objective is to develop VOID into an AI system that can continuously expand its approved knowledge base, retrieve information independently, and optionally use compatible trainable models.
+
+VOID must not be designed as a thin interface that simply forwards messages to an external AI API.
+
+It must have its own application logic, database infrastructure, processing system, memory architecture, and independent knowledge-management capabilities.
+
+External AI providers should function as intelligence services that VOID can connect to, not as the owners of VOID's entire architecture.
+
+==================================================
+3. APPLICATION ARCHITECTURE
+==================================================
+
+Build a modular architecture.
+
+Separate the application into independent components with clearly defined responsibilities.
+
+Create modules for:
+
+A. Application startup and lifecycle management.
+
+B. Desktop user interface.
+
+C. Core AI engine.
+
+D. AI provider management.
+
+E. Conversation management.
+
+F. Database management.
+
+G. Personal memory infrastructure.
+
+H. General knowledge infrastructure.
+
+I. Background task processing.
+
+J. Permissions and security.
+
+K. Configuration and settings.
+
+L. Logging and diagnostics.
+
+M. Testing.
+
+N. Future model-training integration.
+
+Every component should have a clearly defined interface.
+
+Avoid circular imports.
+
+Avoid putting the entire application inside one Python file.
+
+Avoid unnecessary file duplication.
+
+Keep modules manageable and easy to understand.
+
+Create reusable classes and functions where appropriate.
+
+Use type hints and descriptive names.
+
+Use docstrings for important public classes and functions.
+
+==================================================
+4. DESKTOP USER INTERFACE
+==================================================
+
+Create a professional Windows desktop application using PySide6.
+
+The interface should look like a modern AI assistant, not an ordinary administration application.
+
+Design a clean, attractive, dark-themed interface with a professional layout.
+
+The interface must support resizing and different screen dimensions.
+
+MAIN INTERFACE:
+
+Include:
+
+1. Application title and branding.
+2. Conversation panel.
+3. Message input.
+4. Send button.
+5. AI response area.
+6. Loading and processing indicators.
+7. Provider status indicator.
+8. Connection status.
+9. Settings access.
+10. Memory management access.
+11. Knowledge management access.
+12. System monitoring access.
+
+CONVERSATION INTERFACE:
+
+Messages should be displayed clearly.
+
+Support:
+- User messages.
+- AI messages.
+- Timestamps.
+- Streaming response display.
+- Copy response.
+- Retry response.
+- Clear conversation.
+- Conversation history.
+
+The interface must remain responsive during long-running AI operations.
+
+Use appropriate PySide6 threading or worker mechanisms.
+
+Never perform slow network requests directly on the main GUI thread.
+
+Do not allow background workers to update GUI components unsafely.
+
+SYSTEM STATUS:
+
+Display useful information such as:
+
+- Current AI provider.
+- Selected model.
+- API connection status.
+- Database status.
+- Memory system status.
+- Knowledge database status.
+- Background task status.
+
+Do not display fake status information.
+
+Only display a component as operational after checking its actual state.
+
+==================================================
+5. CORE AI INTELLIGENCE ENGINE
+==================================================
+
+Build the central VOID AI engine.
+
+This is the component responsible for coordinating user requests, AI provider communication, context preparation, response generation, and conversation management.
+
+The core engine must not be tightly coupled to a single AI provider.
+
+It must communicate with providers through a common interface.
+
+Create a provider abstraction.
+
+Every compatible provider should implement the same basic operations where supported:
+
+- Initialize provider.
+- Validate configuration.
+- Check connection.
+- Select model.
+- Submit request.
+- Receive response.
+- Stream response.
+- Handle errors.
+- Report usage information when available.
+
+The core engine must be able to operate with different configured providers without requiring changes to the main conversation interface.
+
+Implement:
+- Request management.
+- Conversation context management.
+- Response streaming.
+- Timeout handling.
+- Retry handling.
+- Error classification.
+- Cancellation.
+- Provider selection.
+- Request logging.
+- Response metadata.
+
+Never report that a request succeeded if the provider returned an error.
+
+If an external provider is unavailable, provide a clear explanation.
+
+==================================================
+6. AI PROVIDER INTEGRATION
+==================================================
+
+Prepare support for configurable external AI providers.
+
+Initial provider targets:
+
+A. Google Gemini API.
+
+B. OpenAI API.
+
+C. OpenAI-compatible API endpoints.
+
+The architecture must allow additional providers to be added later.
+
+Do not hardcode any provider API keys.
+
+Use environment variables or secure local configuration.
+
+Create an example environment configuration file containing placeholder values only.
+
+Protect the real environment file from Git commits.
+
+Ensure API keys are never:
+- Displayed in logs.
+- Included in error messages.
+- Exposed in conversation history.
+- Written into ordinary diagnostic reports.
+- Hardcoded in source files.
+
+PROVIDER SETTINGS:
+
+Allow the user to configure:
+
+- Provider name.
+- API endpoint where applicable.
+- API key.
+- Model name.
+- Request timeout.
+- Maximum output tokens where supported.
+- Streaming preference.
+
+Implement connection testing.
+
+Allow the user to select the active provider.
+
+Allow multiple providers to be configured without requiring all of them to be active.
+
+Implement provider fallback only when explicitly configured.
+
+Fallback must not create duplicate user messages or duplicate knowledge records.
+
+If the primary provider fails and another provider is available, VOID may attempt the configured alternative.
+
+Record which provider successfully handled each request.
+
+IMPORTANT:
+
+Do not assume that every OpenAI-compatible endpoint implements every OpenAI feature.
+
+Detect unsupported features and handle them gracefully.
+
+==================================================
+7. CONVERSATION MANAGEMENT
+==================================================
+
+Create a proper conversation-management system.
+
+Users must be able to:
+
+- Start a new conversation.
+- Continue an existing conversation.
+- View conversation history.
+- Rename conversations.
+- Delete conversations.
+- Search conversations.
+- Copy messages.
+- Clear the current conversation.
+
+Store conversations persistently in SQLite.
+
+Each conversation should have:
+
+- Unique ID.
+- Title.
+- Creation timestamp.
+- Last activity timestamp.
+- Provider information.
+- Model information.
+- Conversation status.
+
+Each message should have:
+
+- Unique ID.
+- Conversation ID.
+- Role.
+- Content.
+- Timestamp.
+- Provider information when applicable.
+- Model information when applicable.
+- Response metadata where available.
+
+Support conversation pagination or limited history retrieval.
+
+Do not load the entire conversation database into memory unnecessarily.
+
+Prepare conversation management for future integration with both independent memory systems.
+
+==================================================
+8. DATABASE ARCHITECTURE
+==================================================
+
+Create a reliable local database infrastructure.
+
+SQLite should be the primary database for this initial stage.
+
+Use clear separation between database access and application logic.
+
+Create database initialization and migration support.
+
+Prepare distinct database areas for:
+
+A. Conversations.
+
+B. Personal memory.
+
+C. General knowledge.
+
+D. AI configuration.
+
+E. Background jobs.
+
+F. System events.
+
+G. Future training datasets.
+
+IMPORTANT:
+
+Personal memory and general knowledge must have separate storage boundaries.
+
+They must never be treated as one database category.
+
+Personal memory will eventually contain information about individual users and their interactions with VOID.
+
+General knowledge will eventually contain reusable information, explanations, concepts, and technical solutions.
+
+The two systems must have separate IDs, record types, retrieval interfaces, and management controls.
+
+For this stage, establish the schemas and interfaces needed for future implementation.
+
+Do not pretend that the complete learning system already exists.
+
+DATABASE REQUIREMENTS:
+
+- Persistent storage.
+- Unique identifiers.
+- Timestamps.
+- Proper indexing.
+- Transaction management.
+- Safe database writes.
+- Database integrity checks.
+- Migration support.
+- Backup support.
+- Recovery procedures.
+
+Use transactions for important database operations.
+
+Handle database failures without crashing the entire application.
+
+Test that data survives application restarts.
+
+==================================================
+9. FUTURE DUAL-MEMORY ARCHITECTURE
+==================================================
+
+Design the application around two independent memory systems.
+
+MEMORY SYSTEM A: VOID PERSONAL MEMORY.
+
+Purpose:
+
+Remember information associated with individual users.
+
+Examples:
+- Preferences.
+- Previously discussed projects.
+- User-approved facts.
+- Important instructions.
+- Relevant conversation summaries.
+- Ongoing task context.
+
+MEMORY SYSTEM B: VOID GENERAL KNOWLEDGE MODEL.
+
+Purpose:
+
+Store general reusable knowledge.
+
+Examples:
+- Scientific explanations.
+- Programming concepts.
+- Technical documentation.
+- Mathematical concepts.
+- Educational explanations.
+- General reference information.
+- Verified troubleshooting solutions.
+
+These systems must remain independent.
+
+Do not allow personal information to automatically become public general knowledge.
+
+Do not allow information from one user's personal memory to become accessible to another user.
+
+Prepare separate service interfaces:
+
+PersonalMemoryService.
+
+KnowledgeBaseService.
+
+Both services should use their own storage and access rules.
+
+The actual automatic learning pipeline will be developed in Part 4.
+
+The full knowledge system will be developed in Part 3.
+
+The full personal memory system will be developed in Part 2.
+
+Do not prematurely implement incomplete versions of those features.
+
+==================================================
+10. BACKGROUND TASK MANAGEMENT
+==================================================
+
+Build a background task infrastructure.
+
+VOID will eventually need to perform multiple operations simultaneously.
+
+Examples include:
+
+- AI requests.
+- Conversation saving.
+- Memory processing.
+- Knowledge extraction.
+- Knowledge verification.
+- Database maintenance.
+- Backup operations.
+- Dataset preparation.
+
+Create a task manager that can register and execute background jobs.
+
+Each job should support:
+
+- Unique job ID.
+- Job type.
+- Creation time.
+- Start time.
+- Completion time.
+- Status.
+- Error information.
+- Retry count.
+
+Possible statuses:
+
+- Pending.
+- Running.
+- Completed.
+- Failed.
+- Cancelled.
+
+Implement safe cancellation.
+
+Implement limited retries for recoverable failures.
+
+Prevent duplicate job execution.
+
+Do not allow one failed background task to crash the application.
+
+The interface should remain responsive while jobs execute.
+
+==================================================
+11. SECURITY AND PERMISSIONS
+==================================================
+
+Security must be considered from the beginning.
+
+Implement:
+
+- Secure API-key handling.
+- Environment-based configuration.
+- Input validation.
+- Safe database access.
+- Permission checks.
+- Controlled file access.
+- Safe logging.
+- Error handling.
+- Backup protection.
+
+Create a permissions system that can later control sensitive actions.
+
+Examples:
+
+- Accessing personal memory.
+- Deleting memory.
+- Modifying knowledge records.
+- Approving knowledge.
+- Starting model training.
+- Exporting databases.
+
+Do not give every component unrestricted access to every database.
+
+Use explicit service interfaces and permissions.
+
+Do not implement dangerous automatic computer-control functionality in this stage.
+
+==================================================
+12. CONFIGURATION MANAGEMENT
+==================================================
+
+Create a centralized configuration system.
+
+Settings should include:
+
+- Application name.
+- Application version.
+- Database paths.
+- Active provider.
+- Active model.
+- API timeout.
+- Streaming settings.
+- Logging level.
+- Theme.
+- Background task settings.
+- Memory system configuration.
+- Knowledge system configuration.
+
+Use sensible defaults.
+
+Validate configuration at startup.
+
+If configuration is missing or invalid, explain what needs to be corrected.
+
+Do not silently overwrite existing settings.
+
+==================================================
+13. LOGGING AND DIAGNOSTICS
+==================================================
+
+Create a structured logging system.
+
+Record:
+
+- Application startup.
+- Application shutdown.
+- Provider initialization.
+- Provider connection failures.
+- AI request failures.
+- Database operations.
+- Background job events.
+- Unexpected exceptions.
+
+Do not record API keys or unnecessary personal information.
+
+Implement log rotation so logs do not grow indefinitely.
+
+Provide understandable diagnostic messages.
+
+Separate ordinary informational logs from errors.
+
+==================================================
+14. PERFORMANCE AND RESOURCE MANAGEMENT
+==================================================
+
+Optimize the foundation for a computer with approximately 8 GB RAM.
+
+Avoid unnecessarily large local AI models.
+
+Do not require a GPU.
+
+Do not load large embedding models automatically.
+
+Make optional components lazy-loaded.
+
+Use efficient SQLite queries.
+
+Use pagination.
+
+Limit conversation context.
+
+Release resources when they are no longer needed.
+
+Avoid excessive background threads.
+
+Implement graceful application shutdown.
+
+The application must not become unresponsive when:
+- An API request is slow.
+- The internet disconnects.
+- A database operation takes longer than expected.
+- A background job fails.
+
+Measure performance where possible instead of guessing.
+
+==================================================
+15. TESTING INFRASTRUCTURE
+==================================================
+
+Create a proper automated testing system using pytest.
+
+Organize tests separately from application code.
+
+Include tests for:
+
+A. Application configuration.
+
+B. Database initialization.
+
+C. Database persistence.
+
+D. Conversation creation.
+
+E. Conversation retrieval.
+
+F. Message storage.
+
+G. Provider configuration.
+
+H. API-key protection.
+
+I. Provider failure handling.
+
+J. Background task execution.
+
+K. Background task cancellation.
+
+L. Logging.
+
+M. Application startup.
+
+N. Module imports.
+
+Use mocks for external API requests.
+
+Do not require real API credits for ordinary unit tests.
+
+Run the tests after implementation.
+
+Fix failures caused by your changes.
+
+Do not hide failures or mark failing tests as passed.
+
+==================================================
+16. PROJECT STRUCTURE
+==================================================
+
+Create a clean and maintainable project structure.
+
+Use the following as an architectural guide. You may make justified adjustments, but preserve the separation of responsibilities.
+
+VOID_AI/
+    main.py
+    requirements.txt
+    .env.example
+    .gitignore
+    README.md
+
+    void_ai/
+        __init__.py
+
+        core/
+            __init__.py
+            engine.py
+            request_manager.py
+            response_manager.py
+            context_manager.py
+
+        providers/
+            __init__.py
+            base.py
+            gemini.py
+            openai.py
+            openai_compatible.py
+            provider_manager.py
+
+        database/
+            __init__.py
+            connection.py
+            initialization.py
+            migrations.py
+            models.py
+            repositories.py
+
+        conversations/
+            __init__.py
+            manager.py
+            storage.py
+            history.py
+
+        memory/
+            __init__.py
+            interfaces.py
+            personal_memory.py
+
+        knowledge/
+            __init__.py
+            interfaces.py
+            knowledge_base.py
+
+        background/
+            __init__.py
+            task_manager.py
+            job_queue.py
+
+        security/
+            __init__.py
+            permissions.py
+            secrets.py
+            validation.py
+
+        config/
+            __init__.py
+            settings.py
+            environment.py
+
+        diagnostics/
+            __init__.py
+            logging_config.py
+            health.py
+
+        ui/
+            __init__.py
+            main_window.py
+            chat_view.py
+            settings_view.py
+            status_view.py
+            styles.py
+
+    tests/
+        test_configuration.py
+        test_database.py
+        test_conversations.py
+        test_providers.py
+        test_background.py
+        test_security.py
+        test_startup.py
+
+    data/
+        .gitkeep
+
+    logs/
+        .gitkeep
+
+Do not commit actual database contents, API keys, private logs, or user data into version control.
+
+==================================================
+17. FUTURE TEN-PART DEVELOPMENT COMPATIBILITY
+==================================================
+
+The application must be architected to support the following development roadmap.
+
+PART 1:
+Complete foundation and core architecture.
+
+PART 2:
+Independent personal memory system.
+
+PART 3:
+Independent general knowledge database and knowledge model.
+
+PART 4:
+Automatic knowledge extraction and learning pipeline.
+
+PART 5:
+Knowledge verification, validation, and correction.
+
+PART 6:
+Intelligent dual-memory retrieval and context integration.
+
+PART 7:
+Independent model-training and fine-tuning infrastructure using permitted data.
+
+PART 8:
+Advanced voice and conversation intelligence.
+
+PART 9:
+Memory management, analytics, backups, and monitoring.
+
+PART 10:
+Complete integration, performance optimization, security auditing, and final testing.
+
+Each stage must extend the same application.
+
+Do not create ten disconnected applications.
+
+Do not replace existing working modules in later stages without a justified technical reason.
+
+==================================================
+18. IMPLEMENTATION RULES
+==================================================
+
+Follow this exact development procedure.
+
+STEP 1: INSPECT.
+
+Inspect the current workspace.
+
+Determine whether it is empty or contains an existing project.
+
+Do not overwrite useful existing files.
+
+STEP 2: PLAN.
+
+Create a short implementation plan.
+
+Identify dependencies and potential compatibility issues.
+
+STEP 3: IMPLEMENT.
+
+Build the actual Python application.
+
+Do not create placeholder functions that merely return success.
+
+Do not create buttons that do nothing.
+
+Do not create fake database operations.
+
+STEP 4: VERIFY.
+
+Check that imports work.
+
+Check that modules are connected correctly.
+
+Check that database tables are created.
+
+Check that the desktop interface launches.
+
+Check that conversations are stored.
+
+Check that the provider system handles errors.
+
+STEP 5: TEST.
+
+Run the automated test suite.
+
+Run the application.
+
+Fix errors caused by your implementation.
+
+STEP 6: DOCUMENT.
+
+Explain the architecture and how to run the application.
+
+STEP 7: STOP.
+
+Once Part 1 is complete, stop.
+
+Do not automatically begin Part 2.
+
+Wait for my next instruction.
+
+==================================================
+19. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+Part 1 is considered complete only when the following are demonstrated:
+
+1. VOID AI launches as a Python desktop application.
+2. The interface is functional.
+3. A user can create a conversation.
+4. Conversation messages are saved persistently.
+5. The application can retrieve conversation history.
+6. AI provider configuration is functional.
+7. API keys are not exposed.
+8. Provider failures are handled properly.
+9. Background tasks do not freeze the interface.
+10. The database initializes correctly.
+11. The database survives application restarts.
+12. Personal memory and general knowledge have separate architectural boundaries.
+13. Configuration is persistent.
+14. Logging works.
+15. Automated tests run.
+16. The application shuts down safely.
+17. Future modules can be added without rebuilding the foundation.
+
+If a requirement cannot be completed, explain why.
+
+Never falsely claim that a feature has passed testing.
+
+==================================================
+20. FINAL DEVELOPMENT REPORT
+==================================================
+
+At the end of Part 1, provide a detailed report containing:
+
+1. Project overview.
+2. Architecture created.
+3. Complete project directory structure.
+4. Files created.
+5. Files modified.
+6. Dependencies installed.
+7. Database design.
+8. AI provider architecture.
+9. Security implementation.
+10. Background task implementation.
+11. Tests executed.
+12. Tests passed.
+13. Tests failed.
+14. Known limitations.
+15. Exact installation commands.
+16. Exact startup command.
+17. How to configure an AI API key.
+18. Where local databases are stored.
+19. How to back up the project data.
+20. What is ready for Part 2.
+
+Also provide the exact terminal command required to launch VOID AI on Windows.
+
+FINAL INSTRUCTION:
+
+Build a real application, not a demonstration or a mockup.
+
+Use Python exclusively.
+
+Prioritize correctness, modularity, reliability, security, maintainability, and future expansion.
+
+Do not skip testing.
+
+Do not remove working features.
+
+Do not begin Part 2 until I explicitly instruct you to continue.
+
+Your immediate assignment is PART 1 ONLY.

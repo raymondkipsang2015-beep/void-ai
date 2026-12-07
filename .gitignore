@@ -1,0 +1,47 @@
+# Dependencies and virtual environments
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Distribution and build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage
+coverage/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases and runtime data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/*.log
+*.log
+!logs/.gitkeep
+!data/.gitkeep
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

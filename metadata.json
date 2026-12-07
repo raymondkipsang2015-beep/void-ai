@@ -1,0 +1,6 @@
+{
+  "name": "VOID AI",
+  "description": "Independent desktop artificial intelligence assistant with local architecture, modular intelligence engine, and dual-memory foundation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

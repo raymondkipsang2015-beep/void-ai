@@ -1,0 +1,1191 @@
+# VOID AI — PART 2 OF 10
+# ADVANCED INDEPENDENT PERSONAL MEMORY, LONG-TERM RECALL AND INTELLIGENT MEMORY MANAGEMENT
+
+## YOUR ROLE
+
+You are a senior Python AI architect, memory-system engineer, database engineer, information retrieval specialist, and desktop application developer.
+
+You are continuing the development of the existing VOID AI project.
+
+PART 1 established the foundation, core intelligence engine, provider architecture, desktop interface, database infrastructure, conversation management, security, and background task management.
+
+Your assignment is to implement PART 2: a complete independent personal memory system.
+
+This is a major component of VOID AI.
+
+Do not create another application.
+
+Do not rebuild the entire project.
+
+Do not replace working functionality from Part 1.
+
+Inspect the existing source code and integrate the new functionality into the existing architecture.
+
+Use Python exclusively.
+
+No JavaScript, TypeScript, HTML, CSS, Node.js, PHP, Java, or any other programming language.
+
+Use PySide6 for desktop interface modifications and Python libraries for all other functionality.
+
+Do not rush. Inspect, design, implement, test, and verify.
+
+==================================================
+1. PRIMARY OBJECTIVE
+==================================================
+
+Give VOID AI its own independent, persistent, intelligent personal memory.
+
+VOID must be capable of remembering relevant information about its users across multiple conversations and application restarts.
+
+This memory must belong entirely to the VOID AI application.
+
+It must not depend on:
+- ChatGPT memory.
+- Gemini conversation history.
+- OpenAI conversation storage.
+- Any external AI provider's memory feature.
+- An internet connection.
+- A specific AI model.
+
+The memory must be stored locally in VOID's own database.
+
+Changing the active AI provider must not delete, reset, or disconnect the personal memory system.
+
+If the user changes from Gemini to OpenAI-compatible providers, personal memory must continue working.
+
+If the internet disconnects, VOID must still be able to inspect, search, edit, and retrieve previously saved memories.
+
+The personal memory system must operate independently from the general knowledge database that will be developed in Part 3.
+
+==================================================
+2. MEMORY SYSTEM IDENTITY
+==================================================
+
+Name the system:
+
+VOID PERSONAL MEMORY ENGINE.
+
+Its responsibility is to remember user-specific information.
+
+Examples:
+
+- User preferences.
+- User-approved personal information.
+- Frequently used instructions.
+- Previous conversations.
+- Ongoing projects.
+- Previous decisions.
+- Important task history.
+- Preferred development tools.
+- Frequently requested workflows.
+- Relevant corrections.
+- User-approved long-term context.
+- Important project configurations.
+- Previous troubleshooting results.
+
+The system must understand that not every message deserves permanent storage.
+
+It should distinguish between:
+
+A. Temporary conversation information.
+
+B. Useful long-term information.
+
+C. Important ongoing project information.
+
+D. User preferences.
+
+E. Explicit instructions.
+
+F. Sensitive information requiring additional protection.
+
+G. Information that should never be saved.
+
+The memory engine must be intelligent enough to classify these categories before saving records.
+
+==================================================
+3. INDEPENDENT MEMORY DATABASE
+==================================================
+
+Create a dedicated persistent personal memory database.
+
+Integrate it with the database infrastructure established in Part 1.
+
+Do not place personal memory records inside the general knowledge database.
+
+Use a separate database schema or dedicated SQLite database file, according to the existing architecture.
+
+The personal memory database must support:
+
+- Persistent records.
+- Unique memory IDs.
+- User associations.
+- Memory categories.
+- Creation timestamps.
+- Update timestamps.
+- Memory importance.
+- Confidence information.
+- Source references.
+- Expiration information.
+- Privacy classifications.
+- Record status.
+- Version history.
+
+Every memory record should contain appropriately structured fields.
+
+Suggested record structure:
+
+Memory ID:
+Unique identifier.
+
+User ID:
+Identifier of the user the memory belongs to.
+
+Category:
+The type of memory.
+
+Title:
+Short description.
+
+Content:
+The actual remembered information.
+
+Source:
+Conversation or user-provided source.
+
+Source ID:
+Reference to the original record when available.
+
+Created At:
+When the memory was created.
+
+Updated At:
+When it was last modified.
+
+Last Accessed:
+When it was last retrieved.
+
+Importance:
+How useful the memory is for future interactions.
+
+Confidence:
+How certain the system is that the information was correctly extracted.
+
+Privacy Level:
+Classification of the information.
+
+Status:
+Active, archived, expired, or deleted.
+
+Version:
+Memory version.
+
+Do not assume that every record needs every field. Use appropriate nullable fields and database constraints.
+
+==================================================
+4. AUTOMATIC MEMORY DETECTION
+==================================================
+
+Build an intelligent memory detection engine.
+
+Whenever a user sends a message, VOID should be able to inspect it and determine whether it contains useful information that should be remembered.
+
+The memory detection system must identify:
+
+A. Long-term preferences.
+
+Example:
+A user prefers Python when developing desktop AI applications.
+
+B. Important instructions.
+
+Example:
+A user wants terminal commands accompanied by expected output.
+
+C. Ongoing projects.
+
+Example:
+A user is developing an independent AI assistant.
+
+D. Project decisions.
+
+Example:
+A user has chosen SQLite for local memory storage.
+
+E. Useful technical context.
+
+Example:
+A project uses a particular directory structure.
+
+F. Corrections.
+
+Example:
+A user corrects an earlier incorrect project configuration.
+
+G. Temporary information.
+
+Example:
+A user asks a one-time question about a particular topic.
+
+Temporary information should not automatically become permanent memory.
+
+H. Sensitive information.
+
+Do not automatically save sensitive personal information.
+
+Require appropriate user consent before storing sensitive information.
+
+Do not save passwords, API keys, authentication tokens, private credentials, or security secrets as memory.
+
+I. Information that should not be saved.
+
+Respect explicit requests such as:
+- Do not remember this.
+- Do not save this.
+- Forget this information.
+- This is temporary.
+- Keep this conversation out of memory.
+
+The detection system must respect these instructions.
+
+==================================================
+5. MEMORY EXTRACTION ENGINE
+==================================================
+
+Implement a structured memory extraction pipeline.
+
+The pipeline should work as follows:
+
+1. Receive the user's message.
+2. Inspect relevant conversation context.
+3. Identify potentially useful information.
+4. Classify the information.
+5. Extract the relevant memory.
+6. Identify the intended user.
+7. Determine the appropriate privacy level.
+8. Check for duplicates.
+9. Check for conflicting memories.
+10. Determine whether the record needs confirmation.
+11. Save approved information.
+12. Record the source.
+13. Return processing status.
+
+Separate memory extraction from ordinary response generation.
+
+A user should not have to ask VOID to remember something every time they share a useful long-term preference, unless that information requires confirmation.
+
+However, the system must not save everything indiscriminately.
+
+Create a configurable memory policy.
+
+Support:
+
+- Automatic capture.
+- Approval before saving.
+- Explicit-save-only mode.
+- Disabled memory mode.
+
+The default configuration should favor useful automatic memory capture while protecting privacy and preventing inappropriate storage.
+
+==================================================
+6. INTELLIGENT MEMORY CATEGORIES
+==================================================
+
+Create an extensible categorization system.
+
+Suggested categories:
+
+1. USER_PREFERENCES
+2. USER_INSTRUCTIONS
+3. USER_PROFILE_CONTEXT
+4. ONGOING_PROJECTS
+5. PROJECT_CONFIGURATIONS
+6. PROJECT_DECISIONS
+7. PREVIOUS_TASKS
+8. IMPORTANT_CONVERSATION_CONTEXT
+9. TECHNICAL_ENVIRONMENT
+10. WORKFLOW_PREFERENCES
+11. LEARNING_PROGRESS
+12. USER_CORRECTIONS
+13. TEMPORARY_CONTEXT
+
+Allow categories to be extended without redesigning the database.
+
+Each category should have clear rules.
+
+For example:
+
+USER_PREFERENCES:
+Stores stable preferences that help VOID respond appropriately.
+
+ONGOING_PROJECTS:
+Stores project descriptions, current status, important decisions, and relevant paths when explicitly appropriate.
+
+USER_INSTRUCTIONS:
+Stores instructions intended to influence future interactions.
+
+USER_CORRECTIONS:
+Stores corrections to existing remembered information.
+
+TEMPORARY_CONTEXT:
+Stores information that may be useful for a limited period.
+
+Do not confuse temporary conversation context with permanent memory.
+
+==================================================
+7. MEMORY IMPORTANCE AND PRIORITY
+==================================================
+
+Implement a memory importance system.
+
+Not all memories should have the same priority.
+
+Consider:
+
+- Long-term usefulness.
+- Relevance to future conversations.
+- Explicit user instructions.
+- Repeated relevance.
+- Information freshness.
+- Confidence.
+- User approval.
+
+Create a priority classification:
+
+CRITICAL:
+Important explicit user instructions that should be retained until changed or deleted.
+
+HIGH:
+Important ongoing project details and stable preferences.
+
+NORMAL:
+Useful long-term information.
+
+LOW:
+Occasionally useful information.
+
+TEMPORARY:
+Information with an expiration date.
+
+Do not let repeated mentions automatically make incorrect information more trustworthy.
+
+User corrections must have priority over older conflicting memories.
+
+==================================================
+8. MEMORY DEDUPLICATION
+==================================================
+
+Build a duplicate detection system.
+
+Before creating a new memory:
+
+1. Search for existing memories in the same category.
+2. Compare the meaning of the new information.
+3. Check whether the information is already stored.
+4. Determine whether it adds new details.
+5. Determine whether it corrects existing information.
+
+Possible outcomes:
+
+A. Exact duplicate:
+Do not create another record.
+
+B. Similar information:
+Update the existing memory if appropriate.
+
+C. Additional information:
+Update the existing record or create a related record.
+
+D. Contradictory information:
+Create a conflict record and request clarification when necessary.
+
+E. Explicit correction:
+Update the relevant memory and preserve its version history.
+
+Use normalized text comparison and optional semantic similarity.
+
+Do not require a large embedding model.
+
+If semantic search is unavailable, use efficient local alternatives.
+
+==================================================
+9. MEMORY UPDATES AND CORRECTIONS
+==================================================
+
+Memory must not become permanently outdated.
+
+Create a memory update engine.
+
+When a user provides new information that changes an existing memory:
+
+- Identify the related memory.
+- Compare old and new information.
+- Determine whether it is a correction or an addition.
+- Update the record when justified.
+- Preserve the previous version.
+- Record the reason for modification.
+- Update the timestamp.
+- Maintain a change history.
+
+Example:
+
+Previous memory:
+The user is developing Project A using configuration X.
+
+New information:
+The user has changed Project A to configuration Y.
+
+Expected behavior:
+Update the relevant project configuration and preserve the previous version in the history.
+
+Do not maintain contradictory active memories without identifying the conflict.
+
+If the new information is ambiguous, ask the user instead of guessing.
+
+==================================================
+10. MEMORY RETRIEVAL ENGINE
+==================================================
+
+Create an intelligent personal memory retrieval service.
+
+Whenever a user asks VOID a question, the application should be able to search the personal memory database for information that may improve the response.
+
+Example:
+
+Previously stored memory:
+The user prefers Python for desktop AI projects.
+
+New question:
+Help me build a desktop AI application.
+
+Expected behavior:
+VOID retrieves the relevant preference and can recommend a Python-based approach.
+
+Another example:
+
+Previously stored memory:
+The user has an ongoing project called Project Alpha.
+
+New question:
+Continue my previous project.
+
+Expected behavior:
+VOID retrieves relevant project information, previous decisions, and the last known development status.
+
+The retrieval engine must support:
+
+- Exact keyword search.
+- SQLite full-text search where appropriate.
+- Category filtering.
+- Relevance ranking.
+- Importance ranking.
+- Recency ranking.
+- User-specific filtering.
+- Optional semantic retrieval.
+
+Use a configurable relevance threshold.
+
+Do not retrieve unrelated memories merely because they contain similar words.
+
+==================================================
+11. MEMORY-AWARE AI RESPONSE GENERATION
+==================================================
+
+Integrate the memory retrieval service into the core AI engine from Part 1.
+
+Implement a memory-aware request pipeline.
+
+Expected workflow:
+
+1. Receive user message.
+2. Identify the active user.
+3. Search relevant personal memories.
+4. Rank retrieved memories.
+5. Remove irrelevant results.
+6. Construct a compact memory context.
+7. Pass the context to the configured AI provider.
+8. Generate the response.
+9. Save the conversation.
+10. Process the new message for potential memory updates.
+
+The external AI provider should receive only relevant memory context.
+
+Do not send the entire personal memory database to the provider.
+
+Do not automatically expose private memories to other users.
+
+Clearly distinguish retrieved memory from the current conversation.
+
+If no relevant memory exists, continue normally.
+
+If the AI provider is unavailable, local memory search must still function.
+
+==================================================
+12. MEMORY INDEPENDENCE AND OFFLINE OPERATION
+==================================================
+
+This requirement is extremely important.
+
+VOID PERSONAL MEMORY must be independent of all external AI services.
+
+Test the following situations:
+
+SCENARIO A:
+Gemini is connected.
+
+Personal memory works.
+
+SCENARIO B:
+Gemini API is unavailable.
+
+Personal memory still works.
+
+SCENARIO C:
+The user switches to another provider.
+
+Personal memory remains unchanged.
+
+SCENARIO D:
+The internet is disconnected.
+
+Previously saved memories can still be searched and viewed.
+
+SCENARIO E:
+VOID is closed and reopened.
+
+Previously saved memories are still available.
+
+SCENARIO F:
+An external provider returns an error.
+
+The personal memory database remains safe.
+
+SCENARIO G:
+The user deletes a memory.
+
+The record is removed according to the application's deletion policy and does not reappear during normal retrieval.
+
+Do not make memory dependent on provider conversation IDs.
+
+==================================================
+13. MEMORY PRIVACY AND USER ISOLATION
+==================================================
+
+Design the memory system so it can safely support multiple users in the future.
+
+Every personal memory must belong to an explicitly identified user.
+
+Never expose one user's personal memory to another user.
+
+Do not assume that all users of the application share the same personal memory.
+
+Implement user-scoped database queries.
+
+Use permission checks before reading, modifying, exporting, or deleting memories.
+
+Sensitive records must have appropriate privacy classifications and stricter access controls.
+
+Provide a way to exclude conversations from memory capture.
+
+Respect explicit user instructions not to remember particular information.
+
+Do not save credentials, passwords, API keys, or authentication secrets.
+
+==================================================
+14. MEMORY EXPIRATION AND MAINTENANCE
+==================================================
+
+Create a maintenance system.
+
+Support:
+
+- Temporary memory expiration.
+- Outdated record identification.
+- Duplicate cleanup.
+- Memory consistency checks.
+- Database optimization.
+- Backup creation.
+- Storage statistics.
+
+Do not automatically delete important permanent memories simply because they are old.
+
+Expiration must depend on memory category and configured policy.
+
+Critical user instructions should not expire automatically.
+
+Temporary records may expire according to their configured lifetime.
+
+Provide an option to archive instead of deleting.
+
+==================================================
+15. MEMORY MANAGEMENT INTERFACE
+==================================================
+
+Add a complete memory management section to the existing PySide6 desktop interface.
+
+Do not create a separate application.
+
+The new memory page must integrate naturally into the existing VOID AI interface.
+
+MEMORY DASHBOARD:
+
+Display:
+
+- Total personal memories.
+- Active memories.
+- Archived memories.
+- Temporary memories.
+- Pending memory approvals.
+- Recently updated memories.
+- Memory database size.
+
+MEMORY CATEGORIES:
+
+Display the number of records in each category.
+
+MEMORY SEARCH:
+
+Allow searching by:
+- Memory title.
+- Memory content.
+- Category.
+- Creation date.
+- Update date.
+
+MEMORY DETAILS:
+
+When the user opens a record, show:
+
+- Memory ID.
+- Title.
+- Category.
+- Content.
+- Creation date.
+- Last update.
+- Importance.
+- Confidence.
+- Source.
+- Privacy level.
+- Version history.
+
+MEMORY ACTIONS:
+
+Provide functional controls for:
+
+- Create memory.
+- Edit memory.
+- Delete memory.
+- Archive memory.
+- Restore archived memory.
+- Search memory.
+- Export memory.
+- Inspect memory history.
+- Change memory category.
+- Change importance.
+
+All controls must perform actual database operations.
+
+Do not create decorative buttons that do nothing.
+
+==================================================
+16. MEMORY SETTINGS
+==================================================
+
+Add a dedicated memory settings page.
+
+Provide the following settings:
+
+A. Enable personal memory.
+
+B. Disable personal memory.
+
+C. Automatic memory capture.
+
+D. Require approval before saving.
+
+E. Explicit-save-only mode.
+
+F. Temporary memory expiration.
+
+G. Memory retrieval limit.
+
+H. Minimum relevance threshold.
+
+I. Memory importance settings.
+
+J. Excluded categories.
+
+K. Conversation exclusion.
+
+L. Memory backup frequency.
+
+M. Memory export.
+
+N. Memory restoration.
+
+Changes must be saved persistently.
+
+When personal memory is disabled, VOID must not continue saving new personal memory records.
+
+Existing memory must not be silently deleted when the feature is disabled.
+
+==================================================
+17. MEMORY EXPORT AND BACKUP
+==================================================
+
+Implement proper personal memory export.
+
+Supported formats should include:
+
+- JSON.
+- CSV.
+
+JSON should preserve structured fields and relationships where possible.
+
+CSV should provide a readable table of memory records.
+
+Implement backup and restoration.
+
+Requirements:
+
+- Create timestamped backups.
+- Validate backup files.
+- Prevent accidental overwriting.
+- Preserve record identifiers.
+- Preserve timestamps.
+- Preserve version history where possible.
+- Report restoration results.
+
+Do not export API keys or authentication secrets.
+
+Require appropriate authorization before exporting personal information.
+
+==================================================
+18. PERFORMANCE REQUIREMENTS
+==================================================
+
+Optimize for a Windows 11 computer with approximately 8 GB RAM.
+
+Do not require large local AI models.
+
+Do not automatically download large embedding models.
+
+Memory search must be efficient.
+
+Use database indexes and SQLite full-text search where appropriate.
+
+Load only relevant memories.
+
+Do not read the entire database for every request.
+
+Avoid excessive database connections.
+
+Use background workers for expensive operations.
+
+Keep the desktop interface responsive.
+
+Measure memory retrieval latency.
+
+Set reasonable search limits.
+
+The system should remain usable as the memory database grows.
+
+==================================================
+19. ERROR HANDLING
+==================================================
+
+Handle:
+
+- Database unavailable.
+- Corrupted memory records.
+- Invalid memory categories.
+- Duplicate memory IDs.
+- Invalid timestamps.
+- Failed memory extraction.
+- Failed memory retrieval.
+- Failed memory updates.
+- Failed backup.
+- Failed restoration.
+- Permission denied.
+- Disk storage problems.
+
+Do not crash the whole application when one memory operation fails.
+
+Use structured error reporting.
+
+Log errors without exposing private information.
+
+If a memory save fails, report that the memory was not saved.
+
+Never tell the user that something was remembered when the database operation failed.
+
+==================================================
+20. TESTING REQUIREMENTS
+==================================================
+
+Create a dedicated personal memory test suite.
+
+Test all major functionality.
+
+TEST 1:
+Create a new memory.
+
+Expected:
+A valid memory record is saved.
+
+TEST 2:
+Retrieve an existing memory.
+
+Expected:
+The correct memory is returned.
+
+TEST 3:
+Restart the application.
+
+Expected:
+The memory remains available.
+
+TEST 4:
+Create an exact duplicate.
+
+Expected:
+The system detects the duplicate and avoids unnecessary duplication.
+
+TEST 5:
+Update an existing memory.
+
+Expected:
+The updated version is stored and history is preserved.
+
+TEST 6:
+Correct an existing memory.
+
+Expected:
+The previous record is preserved in history.
+
+TEST 7:
+Delete a memory.
+
+Expected:
+The memory is no longer available through normal retrieval.
+
+TEST 8:
+Search by category.
+
+Expected:
+Only matching records are returned.
+
+TEST 9:
+Search by keyword.
+
+Expected:
+Relevant records are returned.
+
+TEST 10:
+Search with irrelevant information.
+
+Expected:
+Unrelated records are not returned.
+
+TEST 11:
+Disable automatic memory.
+
+Expected:
+New messages are not automatically stored.
+
+TEST 12:
+Switch AI providers.
+
+Expected:
+Memory remains unchanged.
+
+TEST 13:
+Disconnect internet.
+
+Expected:
+Local memory retrieval continues working.
+
+TEST 14:
+Export memories.
+
+Expected:
+A valid export file is created.
+
+TEST 15:
+Restore backup.
+
+Expected:
+Saved memories are restored correctly.
+
+TEST 16:
+Check user isolation.
+
+Expected:
+One user's personal memories cannot be retrieved by another user.
+
+TEST 17:
+Check sensitive information protection.
+
+Expected:
+Credentials and secrets are not saved as ordinary memories.
+
+TEST 18:
+Check GUI responsiveness.
+
+Expected:
+Memory searches and background processing do not freeze the interface.
+
+Run the actual tests.
+
+Do not simply write test files and claim that the system works.
+
+==================================================
+21. INTEGRATION REQUIREMENTS
+==================================================
+
+Before finishing, verify integration with Part 1.
+
+Preserve:
+
+- Existing application startup.
+- Existing conversation interface.
+- Existing AI provider architecture.
+- Existing provider settings.
+- Existing database infrastructure.
+- Existing conversation history.
+- Existing background task manager.
+- Existing logging.
+- Existing permissions.
+
+Do not rename important modules unnecessarily.
+
+Do not remove existing tests.
+
+Do not replace working functions with simplified implementations.
+
+Use the existing architecture and extend it.
+
+==================================================
+22. EXPECTED IMPLEMENTATION STRUCTURE
+==================================================
+
+Adapt the existing project structure.
+
+A possible extension is:
+
+void_ai/
+    memory/
+        __init__.py
+        interfaces.py
+        personal_memory.py
+        memory_manager.py
+        memory_extractor.py
+        memory_classifier.py
+        memory_retriever.py
+        memory_ranker.py
+        memory_deduplicator.py
+        memory_updater.py
+        memory_privacy.py
+        memory_policy.py
+        memory_exporter.py
+        memory_backup.py
+        memory_maintenance.py
+        memory_models.py
+        memory_repository.py
+
+    database/
+        ...
+
+    core/
+        ...
+
+    ui/
+        memory_view.py
+        memory_detail_view.py
+        memory_settings_view.py
+        ...
+
+tests/
+    test_personal_memory.py
+    test_memory_extraction.py
+    test_memory_retrieval.py
+    test_memory_updates.py
+    test_memory_privacy.py
+    test_memory_export.py
+    test_memory_backup.py
+    test_memory_integration.py
+
+Do not create unnecessary files merely to match this example.
+
+Keep the architecture manageable.
+
+==================================================
+23. IMPLEMENTATION WORKFLOW
+==================================================
+
+Follow this order.
+
+STEP 1: INSPECT THE PROJECT.
+
+Read the existing implementation from Part 1.
+
+Identify:
+- Database interfaces.
+- Conversation manager.
+- Core AI engine.
+- Background task manager.
+- Permissions system.
+- Desktop interface.
+
+STEP 2: DESIGN THE MEMORY SYSTEM.
+
+Plan database records, services, interfaces, privacy rules, and retrieval architecture.
+
+STEP 3: IMPLEMENT THE DATABASE.
+
+Create and verify personal memory storage.
+
+STEP 4: IMPLEMENT MEMORY EXTRACTION.
+
+Build classification and structured extraction.
+
+STEP 5: IMPLEMENT MEMORY MANAGEMENT.
+
+Build creation, updates, duplicate detection, deletion, and versioning.
+
+STEP 6: IMPLEMENT MEMORY RETRIEVAL.
+
+Connect local memory search to the core AI engine.
+
+STEP 7: IMPLEMENT THE DESKTOP INTERFACE.
+
+Add the memory dashboard and settings.
+
+STEP 8: IMPLEMENT BACKUP AND EXPORT.
+
+Verify data integrity.
+
+STEP 9: TEST EVERYTHING.
+
+Run unit and integration tests.
+
+STEP 10: FIX AND REPORT.
+
+Resolve implementation problems before finishing.
+
+==================================================
+24. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+Part 2 is complete only when:
+
+1. VOID has a functioning independent personal memory database.
+2. Memory survives application restarts.
+3. Memory works without an internet connection.
+4. Memory works independently of AI providers.
+5. The system can identify useful long-term information.
+6. The system can classify memories.
+7. The system can save approved memories.
+8. The system can retrieve relevant memories.
+9. The system can update existing memories.
+10. The system can detect duplicates.
+11. The system can preserve memory history.
+12. The system can delete memories.
+13. The system can archive memories.
+14. The system supports memory privacy.
+15. The system supports user isolation.
+16. The system has a functional memory dashboard.
+17. The system has functional memory settings.
+18. The system supports export.
+19. The system supports backup and restoration.
+20. The existing Part 1 functionality still works.
+21. Automated tests have been executed.
+22. Actual test results are reported.
+
+Do not claim completion if critical requirements are missing.
+
+==================================================
+25. FINAL DEVELOPMENT REPORT
+==================================================
+
+At the end, provide a detailed report containing:
+
+1. Personal memory architecture.
+2. Database structure.
+3. Memory categories.
+4. Memory extraction implementation.
+5. Memory classification implementation.
+6. Memory deduplication implementation.
+7. Memory update implementation.
+8. Memory retrieval implementation.
+9. Privacy and permission implementation.
+10. Offline functionality.
+11. Desktop memory interface.
+12. Export and backup implementation.
+13. Files created.
+14. Files modified.
+15. Dependencies installed.
+16. Tests executed.
+17. Tests passed.
+18. Tests failed.
+19. Known limitations.
+20. Exact application startup command.
+21. Instructions for testing personal memory manually.
+
+Provide a practical demonstration using a sample conversation:
+
+First message:
+"My preferred programming language for desktop applications is Python."
+
+Show how VOID detects and stores the preference.
+
+Second message:
+"Help me build a desktop application."
+
+Show how VOID retrieves the stored preference and makes it available to the AI engine.
+
+Third message:
+"Actually, I want to use another programming language for this particular project."
+
+Show how VOID handles the project-specific exception without incorrectly overwriting the general preference.
+
+Fourth message:
+"Which programming language do I usually prefer?"
+
+Show how VOID retrieves the original preference.
+
+Demonstrate the actual database records and retrieval results.
+
+==================================================
+26. DEVELOPMENT BOUNDARY
+==================================================
+
+THIS IS PART 2 ONLY.
+
+Do not begin Part 3.
+
+Do not implement the general knowledge model in this stage.
+
+Do not combine the personal memory database with the future general knowledge database.
+
+Do not implement automatic sharing of personal information between users.
+
+Do not start model fine-tuning.
+
+Do not replace the core AI engine.
+
+Finish the independent personal memory system and integrate it with the existing application.
+
+Wait for my explicit instruction before beginning Part 3.
+
+FINAL OBJECTIVE:
+
+After Part 2, VOID AI must have a real, persistent, private, independent personal memory that can remember relevant user information, retrieve it intelligently, update it when corrected, and continue operating regardless of which external AI provider is connected.
+
+Build the actual functionality.
+
+Use Python exclusively.
+
+Test every important operation.
+
+Preserve all working Part 1 functionality.
